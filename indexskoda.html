@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Škoda — Istorie & Moștenire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&display=swap&quot; rel="stylesheet">
+  <style>
+    :root {
+      --green:   #1a6b3c;
+      --green-light: #2d9657;
+      --cream:   #f5f0e8;
+      --dark:    #0e1a14;
+      --mid:     #2c3e30;
+      --gold:    #c9a84c;
+      --text:    #1c1c1c;
+      --muted:   #6b7c71;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 70px;
+      background: rgba(14,26,20,.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,.25);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(245,240,232,.7);
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold); }
+
+    /* ── PAGES ── */
+    .page { display: none; min-height: 100vh; padding-top: 70px; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: calc(100vh - 70px);
+      overflow: hidden;
+      display: flex; align-items: center;
+    }
+
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.45) saturate(.9);
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(14,26,20,.7) 30%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 80px;
+      max-width: 700px;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-label {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--cream);
+    }
+
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-desc {
+      margin-top: 24px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,.72);
+      max-width: 480px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 14px 40px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Barlow', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .3s, color .3s;
+    }
+    .btn:hover { background: var(--gold); color: var(--dark); }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 96px 80px;
+    }
+
+    .section-label {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--dark);
+      max-width: 600px;
+    }
+
+    .divider {
+      width: 60px; height: 2px;
+      background: var(--gold);
+      margin: 28px 0;
+    }
+
+    /* ── SPLIT LAYOUT ── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 80px;
+    }
+
+    .split.reverse { direction: rtl; }
+    .split.reverse > * { direction: ltr; }
+
+    .split-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      box-shadow: 20px 20px 0 var(--green);
+    }
+
+    .split-text p {
+      font-size: .97rem;
+      line-height: 1.85;
+      color: #3a3a3a;
+      margin-bottom: 18px;
+    }
+
+    .split-text .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--green);
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+      margin: 28px 0;
+      line-height: 1.5;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      padding: 0 80px 96px;
+    }
+
+    .tl-wrap {
+      position: relative;
+      padding-left: 56px;
+      border-left: 2px solid rgba(26,107,60,.2);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 56px;
+      animation: fadeUp .6s ease both;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -63px; top: 6px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+
+    .tl-year {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tl-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .tl-body {
+      font-size: .92rem;
+      line-height: 1.8;
+      color: #4a4a4a;
+      max-width: 640px;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 0 80px 96px;
+    }
+
+    .card {
+      background: white;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.13); }
+
+    .card img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s;
+    }
+    .card:hover img { transform: scale(1.04); }
+    .card-body { padding: 24px; }
+    .card-year { font-size: .65rem; font-weight: 700; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+    .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--dark); margin-bottom: 10px; }
+    .card-desc { font-size: .88rem; line-height: 1.7; color: #555; }
+
+    /* ── DARK BANNER ── */
+    .banner {
+      background: var(--dark);
+      padding: 80px;
+      display: flex; align-items: center; gap: 64px;
+    }
+
+    .banner-text { flex: 1; }
+    .banner-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+    .banner-text p {
+      font-size: .95rem; line-height: 1.8;
+      color: rgba(245,240,232,.62);
+    }
+    .banner img {
+      width: 420px; flex-shrink: 0;
+      box-shadow: -16px 16px 0 var(--green);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f0b;
+      padding: 40px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--cream); letter-spacing: .12em;
+    }
+    .footer-logo span { color: var(--gold); }
+
+    footer p { font-size: .78rem; color: rgba(245,240,232,.35); letter-spacing: .05em; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PAGE 2 & 3 HERO VARIANTS ── */
+    .hero-sm {
+      height: 54vh;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .hero-content { padding: 0 32px; }
+      .section, .timeline, .banner { padding: 60px 32px; }
+      .split { grid-template-columns: 1fr; padding: 60px 32px; gap: 36px; }
+      .split.reverse { direction: ltr; }
+      .cards { grid-template-columns: 1fr; padding: 0 32px 60px; }
+      .banner { flex-direction: column; }
+      .banner img { width: 100%; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('p1')">Škod<span>A</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('p1')" id="nav-p1" class="active">Origini</a></li>
+    <li><a href="#" onclick="showPage('p2')" id="nav-p2">Modele Iconice</a></li>
+    <li><a href="#" onclick="showPage('p3')" id="nav-p3">Era Modernă</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE 1 – ORIGINI -->
+<section class="page active" id="p1">
+
+  <div class="hero">
+    <img class="hero-img"
+         src="img/SKODA-440-SPARTAK.jpg"
+         alt="Škoda clasic">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">Fondată în 1895 · Mladá Boleslav</p>
+      <h1 class="hero-title">Povestea unui<br><em>secol de inovație</em></h1>
+      <p class="hero-desc">De la o mică fabrică de biciclete din Boemia până la unul dintre cele mai respectate nume din industria auto europeană — Škoda este o lecție de reziliență și ingeniozitate.</p>
+      <button class="btn" onclick="showPage('p2')">Descoperă Modelele →</button>
+    </div>
+  </div>
+
+  <div class="split">
+    <img class="split-img"
+         src="img/13-04-05-Skoda_Museum_Mladá_Boleslav_by_RalfR-014_(cropped).jpg"
+         alt="Škoda Felicia 1959">
+    <div class="split-text">
+      <p class="section-label">1895 — Începuturile</p>
+      <h2 class="section-title">Václav Laurin & Václav Klement</h2>
+      <div class="divider"></div>
+      <p>Povestea Škoda începe în 1895, când mecanicul Václav Laurin și libraroul Václav Klement au fondat împreună o mică afacere de reparații și producție de biciclete în Mladá Boleslav, un orășel din Boemia (azi Republica Cehă).</p>
+      <p>Parteneriatul celor doi s-a dovedit extrem de rodnic. În 1899 au lansat prima lor motocicletă — denumită <em>Slavia</em> — iar în 1905 au produs primul lor automobil cu motor. Compania s-a numit inițial <strong>Laurin & Klement</strong> și a câștigat rapid o reputație solidă pentru calitate și fiabilitate.</p>
+      <blockquote class="quote">„Nu există obstacol pe care determinarea și talentul să nu-l poată depăși."</blockquote>
+      <p>Fuziunea din 1925 cu gigantul industrial Škoda Works a schimbat definitiv destinul companiei, oferindu-i resursele necesare pentru a concura la nivel european și, mai târziu, mondial.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Cronologie</p>
+    <h2 class="section-title">Momente definitorii în istoria Škoda</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-wrap">
+      <div class="tl-item">
+        <p class="tl-year">1895</p>
+        <h3 class="tl-heading">Nașterea unui vis — Laurin & Klement</h3>
+        <p class="tl-body">Václav Laurin și Václav Klement deschid un atelier de biciclete în Mladá Boleslav. Spiritul antreprenorial al celor doi va pune bazele unuia dintre cele mai durabile branduri auto din lume.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1905</p>
+        <h3 class="tl-heading">Primul automobil — Voiturette A</h3>
+        <p class="tl-body">Laureați cu medalia de aur la Salonul Auto de la Paris, Laurin & Klement prezintă primul lor automobil cu motor cu ardere internă, dotat cu un motor bicilindric de 7 CP. A urmat o serie impresionantă de victorii în curse auto europene.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1925</p>
+        <h3 class="tl-heading">Fuziunea cu Škoda Works</h3>
+        <p class="tl-body">În urma dificultăților economice postbelice, Laurin & Klement fuzionează cu Škoda Plzeň, un conglomerat industrial de mare anvergură. Numele Škoda devine oficial, iar producția se diversifică și se modernizează rapid.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1946–1989</p>
+        <h3 class="tl-heading">Era socialistă — Octavia, 1000 MB, 110 R</h3>
+        <p class="tl-body">Sub economia planificată, Škoda continuă să producă automobile inovatoare pentru piața internă și export. Modelele cu motor în spate devin emblematice, iar Škoda 110 R Coupé cucerește admiratori în toată Europa de Vest.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1991</p>
+        <h3 class="tl-heading">Parteneriatul cu Volkswagen Group</h3>
+        <p class="tl-body">Un moment de cotitură: Volkswagen AG preia pachetul majoritar al Škoda Auto, transformând-o treptat într-un producător de clasă mondială. Accesul la platforme, tehnologii și rețele de distribuție VW a revoluționat calitatea produselor Škoda.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PAGE 2 – MODELE ICONICE -->
+<section class="page" id="p2">
+
+  <div class="hero hero-sm">
+    <img class="hero-img"
+         src="img/1_Octavia.jpg"
+         alt="Škoda Octavia I">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">Galeria Modelelor · 1905–2000</p>
+      <h1 class="hero-title">Automobile care au<br><em>scris istoria</em></h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Patrimoniu Tehnic</p>
+    <h2 class="section-title">De la Voiturette la Octavia — un secol de inginerie</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="split reverse">
+    <img class="split-img"
+         src="img/6867721566_f5b2fb8d78_b.jpg"
+         alt="Škoda Popular 1938">
+    <div class="split-text">
+      <p class="section-label">1934 — Eleganță art déco</p>
+      <h2 class="section-title">Škoda Popular — mobilitatea pentru toți</h2>
+      <div class="divider"></div>
+      <p>Lansat în 1934, Škoda Popular a reprezentat viziunea companiei de a aduce automobilul la îndemâna clasei de mijloc cehe și europene. Cu un design art déco rafinat și un motor economic de 995 cmc, Popular a devenit rapid cel mai vândut automobil cehoslovac al erei interbelice.</p>
+      <p>Versiunea <em>Monte Carlo</em>, expusă pentru prima dată la Salonul de la Paris din 1936, a impresionat prin linia sa caroseriei sport și prin dotările tehnice avansate pentru epocă: suspensie independentă față și o cutie de viteze cu patru trepte sincronizate.</p>
+      <blockquote class="quote">„Popular a deschis drumurile Europei pentru mii de familii care visau la libertatea pe patru roți."</blockquote>
+      <p>Ulterior, seria a evoluat în modelele Rapid și Superb — denumire care va fi reînviată cu mare succes în era modernă, definind segmentul limuzinelor premium accesibile.</p>
+    </div>
+  </div>
+
+  <div class="section" style="padding-bottom: 0">
+    <p class="section-label">Galerie</p>
+    <h2 class="section-title">Modele care au format generații</h2>
+    <div class="divider"></div>
+  </div>	
+  <div class="cards">
+    <div class="card">
+      <img src="img/13-04-05-Skoda_Museum_Mladá_Boleslav_by_RalfR-121.jpg">
+      <div class="card-body">
+        <p class="card-year">1964</p>
+        <h3 class="card-name">Škoda 1000 MB</h3>
+        <p class="card-desc">Primul automobil cehoslovac cu motor în spate răcit cu apă. Inovativ pentru epocă, 1000 MB a modernizat imaginea Škoda pe piețele de export din Europa de Vest.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/12_SKODA-110-R.JPG.jpg" alt="Škoda 110 R Coupé">
+      <div class="card-body">
+        <p class="card-year">1970</p>
+        <h3 class="card-name">Škoda 110 R Coupé</h3>
+        <p class="card-desc">Un automobil sport elegant, conceput de designerul Miloslav Dobrý. Coupéul cu motor în spate și caroseria sa joasă a câștigat admiratori fervenți în toată Europa și a concurat cu succes în raliuri internaționale.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/DSC3281_H1_76299b29.jpg" alt="Škoda Favorit">
+      <div class="card-body">
+        <p class="card-year">1987</p>
+        <h3 class="card-name">Škoda Favorit</h3>
+        <p class="card-desc">Proiectat de Bertone în Italia, Favorit a marcat tranziția Škoda spre automobile cu tracțiune față și a deschis calea spre parteneriatele occidentale. A fost ultimul model major lansat înaintea preluării de VW.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="banner-text">
+      <h2>Prima Octavia — 1959</h2>
+      <p>Denumită după cifra opt în latină — simbolizând al optulea an de producție a Škoda după cel de-al Doilea Război Mondial — Octavia a devenit cel mai longeviv și popular model din istoria companiei. Construită pe o platformă modernă cu suspensie independentă pe toate cele patru roți, ea a definit standardul de confort și fiabilitate pentru un întreg segment de piață.</p>
+      <p style="margin-top:14px;">Reintrodusă în 1996 sub aripa Volkswagen Group, noua Octavia a transformat percepția globală despre calitatea automobilelor est-europene, câștigând premii de design și inginerie în întreaga lume.</p>
+      <button class="btn" style="margin-top:28px" onclick="showPage('p3')">Era Modernă →</button>
+    </div>
+    <img src="img/skoda-octavia-14-1200x768.jpg"; alt="Octavia I">
+  </div>
+
+</section>
+
+<!-- PAGE 3 – ERA MODERNĂ -->
+<section class="page" id="p3">
+
+  <div class="hero hero-sm">
+    <img class="hero-img"
+         src="img/164090l-1000x637-b-16f4ca69.jpg";
+         alt="Škoda Kodiaq">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">2000 – Prezent · Inovație Continuă</p>
+      <h1 class="hero-title">Škoda în<br><em>secolul XXI</em></h1>
+      <p class="hero-desc">De la SUV-uri electrice la tehnologii de conducere asistată — Škoda redefinește valoarea și accesibilitatea în lumea auto modernă.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <img class="split-img"
+         src="img/2020-skoda-octavia-rs-unveiled-1.jpg";
+         alt="Škoda Octavia IV 2020">
+    <div class="split-text">
+      <p class="section-label">2000 — Prezent</p>
+      <h2 class="section-title">Transformarea unui brand global</h2>
+      <div class="divider"></div>
+      <p>Apartenența la Volkswagen Group a catapultat Škoda într-o cu totul altă ligă. Utilizând platformele MQB și MEB, compania a lansat o gamă completă — de la micul Fabia la SUV-ul mare Kodiaq — cu un raport calitate-preț care a rămas o emblemă a brandului.</p>
+      <p>Octavia a patra generație, lansată în 2020, este cel mai avansat automobil din istoria companiei: hibrid plug-in, afișaj head-up, volan multifuncțional și una dintre cele mai mari portbagaje din segment — 600 de litri în versiunea berlină.</p>
+      <blockquote class="quote">„Simply Clever — filozofia Škoda se traduce în soluții practice pe care alte mărci nu le-ar concepe niciodată."</blockquote>
+      <p>Detalii aparent mărunte, precum umbrela integrată în portieră, cârligul retractabil din portbagaj sau lampa de iluminat la scrumieră, au devenit legendare și diferențiază Škoda pe o piață extrem de competitivă.</p>
+    </div>
+  </div>
+
+  <div class="split reverse" style="padding-top:0">
+    <img class="split-img"
+         src="img/ENYAQ_SPORTLINE_iV_4.jpg";
+         alt="Škoda Enyaq iV">
+    <div class="split-text">
+      <p class="section-label">2021 — Electromobilitate</p>
+      <h2 class="section-title">Enyaq iV — viitorul este prezent</h2>
+      <div class="divider"></div>
+      <p>Lansat în 2021 pe platforma MEB a grupului VW, Enyaq iV este primul automobil electric nativ Škoda proiectat de la zero pentru propulsia electrică. Disponibil cu baterii de 58 kWh, 77 kWh și în versiunea sportivă RS, Enyaq oferă autonomie de până la 545 km în ciclu WLTP.</p>
+      <p>Interiorul, conceput de designerul Josef Kaban, impresionează prin simplitate și rafinament: un ecran central de 13 inch, materiale sustenabile din fibre reciclate și o atenție deosebită acordată spațiului și ergonomiei.</p>
+      <p>Enyaq Coupé RS, lansat în 2022, combină propulsia electrică cu un design dinamic și o putere cumulată de 299 CP — o demonstrație că automobilele electrice pot fi în egală măsură practice și pasionante.</p>
+    </div>
+  </div>
+
+  <div class="section" style="padding-bottom: 0">
+    <p class="section-label">Gama Actuală</p>
+    <h2 class="section-title">Cele mai populare modele Škoda astăzi</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <img src="img/2018_Skoda_Karoq_Edition_TDi_SCR_4X4_2.0_Front.jpg"; alt="Škoda Karoq">
+      <div class="card-body">
+        <p class="card-year">SUV Compact · 2017–prezent</p>
+        <h3 class="card-name">Škoda Karoq</h3>
+        <p class="card-desc">Succesorul lui Yeti, Karoq a adus designul modern și spațiozitatea caracteristică Škoda în segmentul SUV compact. Disponibil cu tracțiune integrală și motorizări TSI și TDI, este una dintre cele mai echilibrate alegeri din categorie.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/Skoda-Superb-III-facelift-2019.jpg"; alt="Škoda Superb III">
+      <div class="card-body">
+        <p class="card-year">Berlină Premium · 2001–prezent</p>
+        <h3 class="card-name">Škoda Superb</h3>
+        <p class="card-desc">Ambasadorul premium al gamei Škoda, Superb oferă un spațiu interior și un portbagaj care depășesc concurenți mult mai scumpi. Generația a treia, cu 625 de litri portbagaj și versiune plug-in hibrid de 218 CP, este o limuzină executivă la prețul unui D-segment convențional.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/628086l-1000x637-b-8b9e740e.jpg"; alt="Škoda Octavia Combi">
+      <div class="card-body">
+        <p class="card-year">Break Familial · 2020–prezent</p>
+        <h3 class="card-name">Škoda Octavia Combi iV</h3>
+        <p class="card-desc">Versiunea hibrid plug-in a Octaviei Combi combină 37 km de autonomie 100% electrică cu un motor TSI de 1,4 litri. Perfectă pentru familii care vor eficiența unui hibrid fără compromisuri de spațiu — portbagajul rămâne impresionant chiar și cu bateria la bord.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="banner" style="margin-top: 40px">
+    <div class="banner-text">
+      <h2>130 de ani de Simply Clever</h2>
+      <p>De la o obscură fabrică de biciclete din Boemia la al cincilea cel mai vândut brand auto din Europa — călătoria Škoda este un imn închinat perseverenței, ingeniozității și pasiunii pentru mobilitate. Cu o strategie ambițioasă de electrificare, cu modele noi planificate pentru fiecare segment și cu o identitate vizuală complet reînnoită sub noua siglă verde, Škoda intră în a doua sa sută de ani cu mai multă energie ca oricând.</p>
+      <p style="margin-top: 14px;">Viitorul brandului se scrie la Mladá Boleslav — același oraș unde totul a început, acum un secol și mai bine.</p>
+      <button class="btn" style="margin-top:28px" onclick="showPage('p1')">← Înapoi la Origini</button>
+    </div>
+    <img src="img/112875l-1000x640-b-11af2bfd.jpg"; alt="Enyaq RS">
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Škod<span>A</span> Auto</div>
+  <p>© 2026 · Produs educațional · Imagini: Wikimedia Commons (CC)</p>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>
